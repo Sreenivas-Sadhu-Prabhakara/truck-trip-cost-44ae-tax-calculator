@@ -1,0 +1,6 @@
+{
+  "name": "truck-trip-cost-44ae-tax-calculator",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "test": "node --test" }
+}

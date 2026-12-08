@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>Truck trip cost &amp; Section 44AE tax calculator · Open MSME</title>
+  <meta name="description" content="Work out a truck's true per-km cost, breakeven freight and trip profit from diesel, mileage, tyres, EMI, tolls, driver salary and bata — with a Section 44AE presumptive-income and tax estimate for your fleet. Free, runs in your browser.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Truck trip cost &amp; Section 44AE tax calculator · Open MSME">
+  <meta property="og:description" content="Per-km cost, breakeven freight and trip profit for a truck, plus a Section 44AE presumptive-tax estimate for the fleet.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/tool.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">truck trip cost</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Logistics · India</div>
+        <h1>Truck trip cost &amp; Section 44AE tax calculator</h1>
+        <p class="lede">Stop quoting freight on gut feel. Put in diesel, mileage, tyres, EMI, tolls, driver salary and bata to see what one kilometre really costs, the lowest freight that breaks even, and what this trip leaves you — then estimate presumptive income and tax for the whole fleet under Section 44AE.</p>
+        <div class="who">
+          <span class="pill">Fleet owners with 1–20 trucks</span>
+          <span class="pill">Owner-drivers</span>
+          <span class="pill reg">Income-tax Act, 1961 s.44AE</span>
+          <span class="pill">Data stays in this browser</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <h2 class="part">1 · Trip cost and freight</h2>
+      <div class="cols calc">
+        <section class="card inputs" aria-labelledby="trip-h">
+          <h2 id="trip-h">This trip and this truck</h2>
+
+          <h3 class="sub3">The trip</h3>
+          <div class="row3">
+            <div class="field"><label for="loadedKm">Loaded distance</label><div class="inp has-suf"><input type="text" inputmode="decimal" id="loadedKm"><span class="suf">km</span></div></div>
+            <div class="field"><label for="emptyKm">Empty / return <span class="hint">no load</span></label><div class="inp has-suf"><input type="text" inputmode="decimal" id="emptyKm"><span class="suf">km</span></div></div>
+            <div class="field"><label for="tripDays">Trip days</label><div class="inp has-suf"><input type="text" inputmode="decimal" id="tripDays"><span class="suf">days</span></div></div>
+          </div>
+          <div class="row3">
+            <div class="field"><label for="tolls">Tolls <span class="hint">FASTag, both ways</span></label><div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="tolls"></div></div>
+            <div class="field"><label for="bata">Driver bata <span class="hint">per day</span></label><div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="bata"></div></div>
+            <div class="field"><label for="loading">Loading / unloading</label><div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="loading"></div></div>
+          </div>
+          <div class="field"><label for="otherTrip">Other trip expenses <span class="hint">parking, weighbridge, entry, phone</span></label><div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="otherTrip"></div></div>
+
+          <h3 class="sub3">Running costs (per km)</h3>
+          <div class="row2">
+            <div class="field"><label for="dieselPrice">Diesel price</label><div class="inp has-pre has-suf"><span class="pre">₹</span><input type="text" inputmode="decimal" id="dieselPrice"><span class="suf">/litre</span></div></div>
+            <div class="field"><label for="mileage">Mileage <span class="hint">average, loaded + empty</span></label><div class="inp has-suf"><input type="text" inputmode="decimal" id="mileage"><span class="suf">km/litre</span></div></div>
+          </div>
+          <div class="row3">
+            <div class="field"><label for="tyres">Tyres on the truck</label><input type="text" inputmode="numeric" id="tyres"></div>
+            <div class="field"><label for="tyreCost">Cost per tyre</label><div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="tyreCost"></div></div>
+            <div class="field"><label for="tyreLife">Tyre life</label><div class="inp has-suf"><input type="text" inputmode="decimal" id="tyreLife"><span class="suf">km</span></div></div>
+          </div>
+          <div class="field"><label for="maintPerKm">Maintenance <span class="hint">service, oil, spares, AdBlue</span></label><div class="inp has-pre has-suf"><span class="pre">₹</span><input type="text" inputmode="decimal" id="maintPerKm"><span class="suf">/km</span></div></div>
+
+          <h3 class="sub3">Fixed costs (paid whether the truck runs or not)</h3>
+          <div class="row3">
+            <div class="field"><label for="emi">Vehicle EMI <span class="hint">per month</span></label><div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="emi"></div></div>
+            <div class="field"><label for="driverSalary">Driver salary <span class="hint">per month</span></label><div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="driverSalary"></div></div>
+            <div class="field"><label for="cleanerSalary">Cleaner / helper <span class="hint">per month</span></label><div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="cleanerSalary"></div></div>
+          </div>
+          <div class="row3">
+            <div class="field"><label for="insuranceAnnual">Insurance <span class="hint">per year</span></label><div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="insuranceAnnual"></div></div>
+            <div class="field"><label for="taxesAnnual">Road tax, permit, fitness <span class="hint">per year</span></label><div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="taxesAnnual"></div></div>
+            <div class="field"><label for="otherFixed">Other fixed (GPS, office) <span class="hint">per month</span></label><div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="otherFixed"></div></div>
+          </div>
+          <div class="field"><label for="monthlyKm">Km this truck runs in a month <span class="hint">spreads fixed costs per km</span></label><div class="inp has-suf"><input type="text" inputmode="decimal" id="monthlyKm"><span class="suf">km/month</span></div></div>
+
+          <h3 class="sub3">Freight</h3>
+          <div class="row2">
+            <div class="field"><label for="freight">Freight offered <span class="hint">optional</span></label><div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="freight"></div></div>
+            <div class="field"><label for="loadTons">Load carried <span class="hint">for ₹ per ton</span></label><div class="inp has-suf"><input type="text" inputmode="decimal" id="loadTons"><span class="suf">tons</span></div></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="commission">Broker commission <span class="hint">of freight</span></label><div class="inp has-suf"><input type="text" inputmode="decimal" id="commission"><span class="suf">%</span></div></div>
+            <div class="field"><label for="targetMargin">Target margin <span class="hint">on cost</span></label><div class="inp has-suf"><input type="text" inputmode="decimal" id="targetMargin"><span class="suf">%</span></div></div>
+          </div>
+        </section>
+
+        <section class="card sticky result" aria-labelledby="trip-out-h" aria-live="polite">
+          <h2 id="trip-out-h">Trip result</h2>
+          <div class="errors" id="trip-errors" hidden></div>
+          <div class="result-primary">
+            <div class="k">Breakeven freight for this trip</div>
+            <div class="v" id="breakeven">—</div>
+            <div class="sub" id="breakeven-sub">—</div>
+          </div>
+          <div class="verdict" id="verdict" hidden></div>
+          <div class="kpis">
+            <div><span class="k">All-in cost per km</span><b id="costPerKm">—</b></div>
+            <div><span class="k">Running cost per km</span><b id="runningPerKm">—</b></div>
+            <div><span class="k">Cost per loaded km</span><b id="costPerLoadedKm">—</b></div>
+            <div><span class="k">Quote at target margin</span><b id="target">—</b></div>
+          </div>
+          <table class="breakdown" id="trip-breakdown"><caption class="sr">Trip cost breakdown</caption><tbody></tbody></table>
+          <div class="btnrow">
+            <button class="btn ghost" id="print" type="button">Print / PDF</button>
+            <button class="btn ghost" id="reset" type="button">Reset to example</button>
+          </div>
+        </section>
+      </div>
+
+      <h2 class="part">2 · Section 44AE presumptive tax for the fleet</h2>
+      <div class="cols calc">
+        <section class="card inputs" aria-labelledby="fleet-h">
+          <h2 id="fleet-h">Goods carriages owned this financial year</h2>
+          <p class="fine">List every goods carriage you owned at any time in the year — owned outright, on hire purchase or on loan. Gross vehicle weight (GVW) is on the registration certificate. A part month counts as a full month.</p>
+          <div class="tablewrap">
+            <table class="breakdown edit" id="fleet">
+              <caption class="sr">Goods carriages</caption>
+              <thead><tr><th scope="col">Vehicle</th><th scope="col" class="num">GVW (kg)</th><th scope="col" class="num">Months owned</th><th scope="col"><span class="sr">Remove</span></th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="btnrow"><button class="btn ghost" id="add" type="button">+ Add vehicle</button></div>
+
+          <div class="row2">
+            <div class="field"><label for="peakOwned">Most owned at any one time <span class="hint">if you bought and sold</span></label><input type="text" inputmode="numeric" id="peakOwned" placeholder="= number of rows"></div>
+            <div class="field"><label for="declared">Declare a higher income <span class="hint">optional</span></label><div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="declared"></div></div>
+          </div>
+
+          <details class="meta">
+            <summary>Section 44AE rates <span class="hint">check current rules</span></summary>
+            <div class="row2">
+              <div class="field"><label for="heavyRatePerTon">Heavy vehicle: per ton of GVW per month</label><div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="heavyRatePerTon"></div></div>
+              <div class="field"><label for="otherRatePerMonth">Other goods vehicle: per month</label><div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="otherRatePerMonth"></div></div>
+            </div>
+            <div class="row2">
+              <div class="field"><label for="heavyKg">Heavy if GVW is more than</label><div class="inp has-suf"><input type="text" inputmode="numeric" id="heavyKg"><span class="suf">kg</span></div></div>
+              <div class="field"><label for="maxVehicles">Scheme limit: vehicles at any time</label><input type="text" inputmode="numeric" id="maxVehicles"></div>
+            </div>
+          </details>
+
+          <h3 class="sub3">Tax estimate</h3>
+          <div class="row2">
+            <div class="field">
+              <label for="method">Taxed as</label>
+              <select id="method">
+                <option value="slab">Individual — slab rates</option>
+                <option value="flat">Firm / flat rate</option>
+              </select>
+            </div>
+            <div class="field"><label for="otherIncome">Other taxable income <span class="hint">salary, rent, interest</span></label><div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="otherIncome"></div></div>
+          </div>
+          <div class="row2">
+            <div class="field" id="flat-f"><label for="flatRate">Flat rate</label><div class="inp has-suf"><input type="text" inputmode="decimal" id="flatRate"><span class="suf">%</span></div></div>
+            <div class="field"><label for="cess">Health &amp; education cess</label><div class="inp has-suf"><input type="text" inputmode="decimal" id="cess"><span class="suf">%</span></div></div>
+          </div>
+          <details class="meta" id="slab-box">
+            <summary>Slabs and rebate <span class="hint">new regime FY 2025-26 — check current rules</span></summary>
+            <div class="field"><label for="slabs">Slabs <span class="hint">“up to ₹ : rate %”, one per line, last line “above : rate”</span></label><textarea id="slabs" rows="7" spellcheck="false"></textarea></div>
+            <div class="row2">
+              <div class="field"><label for="rebateLimit">Rebate if income is up to</label><div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="rebateLimit"></div></div>
+              <div class="field"><label for="rebateMax">Maximum rebate <span class="hint">0 = none</span></label><div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="rebateMax"></div></div>
+            </div>
+          </details>
+        </section>
+
+        <section class="card sticky result" aria-labelledby="fleet-out-h" aria-live="polite">
+          <h2 id="fleet-out-h">44AE result</h2>
+          <div class="errors" id="fleet-errors" hidden></div>
+          <div class="result-primary">
+            <div class="k">Presumptive business income</div>
+            <div class="v" id="presumptive">—</div>
+            <div class="sub" id="presumptive-sub">—</div>
+          </div>
+          <div class="verdict" id="eligibility" hidden></div>
+          <table class="breakdown" id="fleet-breakdown"><caption class="sr">Presumptive income per vehicle</caption><tbody></tbody></table>
+          <table class="breakdown" id="tax-breakdown"><caption class="sr">Tax estimate</caption><tbody></tbody></table>
+          <p class="fine">Surcharge (on very high incomes) is not included. Estimate only — confirm with your tax adviser before filing.</p>
+        </section>
+      </div>
+
+      <section class="prose">
+        <h2>How it works</h2>
+        <h3>Trip cost</h3>
+        <ol>
+          <li><strong>Running cost</strong> grows with every km, loaded or empty: diesel is <code>km ÷ mileage × diesel price</code>; tyres are <code>tyres × cost per tyre ÷ tyre life × km</code>; maintenance is your ₹ per km × km.</li>
+          <li><strong>Trip expenses</strong> belong to this trip only: tolls, bata (<code>₹ per day × trip days</code>), loading/unloading and anything else you pay on the road.</li>
+          <li><strong>Fixed cost</strong> — EMI, salaries, insurance, road tax, permit and fitness — is paid every month whether the truck moves or not. It is spread over the km the truck runs in a month, and this trip carries its share: <code>monthly fixed × trip km ÷ monthly km</code>. A truck that sits idle half the month has a much higher cost per km.</li>
+          <li><strong>Trip cost</strong> = running + trip expenses + fixed share. Dividing by trip km gives the <em>all-in cost per km</em>; dividing by loaded km gives the cost you must recover for every km you are paid for.</li>
+          <li><strong>Breakeven freight</strong> is the lowest freight that still covers the trip cost after the broker takes their commission: <code>trip cost ÷ (1 − commission %)</code>, rounded up to the paisa. The <em>quote at target margin</em> adds your margin on cost first.</li>
+          <li>If you enter the <strong>freight offered</strong>, the tool takes off the commission and the trip cost and shows what is left — profit or loss.</li>
+        </ol>
+        <h3>Section 44AE presumptive income</h3>
+        <p>Section 44AE of the Income-tax Act, 1961 lets a person who owns <strong>not more than ten goods carriages at any time</strong> in the year declare a fixed income per vehicle instead of keeping detailed accounts of that business. For a <strong>heavy goods vehicle</strong> (gross vehicle weight above 12,000 kg) the income is ₹1,000 per ton of gross vehicle weight for every month or part of a month the vehicle is owned; for any other goods vehicle it is ₹7,500 per month or part month. You may declare a higher income, but not a lower one under this section. These are the figures since the Finance Act, 2018 — the rates are editable on this page in case they change.</p>
+        <p>The tax estimate adds your other income, applies either slab rates (pre-filled with the new-regime slabs and the rebate for FY 2025-26, with relief so tax never exceeds the income above the rebate limit) or a flat rate, adds cess, and rounds income and tax to the nearest ₹10.</p>
+
+        <details class="assumptions">
+          <summary>Assumptions &amp; rules</summary>
+          <p>Every cost is your own number — nothing is built in except the Section 44AE defaults, which you can change. The example on the page is only an example.</p>
+          <p>Gross vehicle weight is taken pro rata to the kg (16,200 kg = 16.2 tons). Whether a part ton should be rounded is not settled by this tool — check current rules with your adviser.</p>
+          <p>From 1 April 2026 the Income-tax Act, 2025 replaces the 1961 Act, and the presumptive scheme for goods carriages carries a new section number. Check current rules for the year you are filing.</p>
+          <p>Presumptive income under Section 44AE is deemed to be after all business expenses, including depreciation; partners' salary and interest may still be deductible for a firm. Individuals, HUFs and firms (other than LLPs) using this scheme usually file ITR-4 (Sugam) if eligible — check current rules.</p>
+          <p>All arithmetic is exact: money in paise, distance in metres, percentages in hundredths of a percent. Each line is rounded to the nearest paisa; breakeven and quote prices are rounded <em>up</em> so they never fall below cost.</p>
+          <p>Your numbers are saved only in this browser (local storage) so they are there next time. Nothing is sent anywhere.</p>
+        </details>
+
+        <h3>GST on freight — the GTA reverse-charge note</h3>
+        <p>If you issue a <strong>consignment note</strong> (bilty / LR) you are a <strong>goods transport agency (GTA)</strong> under GST. For GTA services the recipient often pays GST under <strong>reverse charge</strong> when it is a factory, a registered business, a company, a firm or another specified person — then your invoice carries no GST and the 5% is paid by the recipient. A GTA can instead opt to charge GST itself under forward charge. Hiring a truck to carry goods <em>without</em> issuing a consignment note, or giving a truck on hire to a GTA, is generally exempt. Rates and options are set by GST notifications that change — check current rules. Under reverse charge GST does not touch your trip profit, which is why this calculator works on freight before GST.</p>
+
+        <div class="note">A costing and planning aid, not tax advice. Confirm the Section 44AE position and your GST registration with a chartered accountant before filing.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/truck.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
