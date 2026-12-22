@@ -234,6 +234,9 @@
 
   function roundTo10(paise) { return divRound(paise, 1000n) * 1000n; } // nearest ₹10
 
+  // Surcharge is not worked out, but the result says when it is due. Limits: Income Tax Department help pages, AY 2026-27.
+  var SURCHARGE_ABOVE = { slab: 500000000n, flat: 1000000000n }; // paise: Rs 50 lakh for a person or HUF, Rs 1 crore for a firm
+
   // t = { method: "slab"|"flat", slabs, flatRate, rebateLimit, rebateMax, cess } (BigInt fields)
   function computeTax(businessIncome, otherIncome, t) {
     var income = roundTo10(businessIncome + otherIncome);
@@ -250,6 +253,7 @@
     r.tax = r.beforeRebate - r.rebate - r.relief;
     r.cess = divRound(r.tax * t.cess, BP);
     r.total = roundTo10(r.tax + r.cess);
+    r.surchargeDue = income > SURCHARGE_ABOVE[t.method];
     // Share of the total tax that falls on the presumptive income, pro rata to income.
     r.on44AE = income > 0n ? divRound(r.total * min(businessIncome, income), income) : 0n;
     return r;
@@ -273,6 +277,7 @@
     }
     ["flatRate", "rebateLimit", "rebateMax", "cess", "otherIncome"].forEach(function (k) { if (t[k] === null) t[k] = 0n; });
     if (!t.slabs) t.slabs = [{ upto: null, rate: 0n }];
+    if (raw.method === "huf") t.rebateMax = 0n; // the rebate is for resident individuals only
     return { errors: errors, input: t };
   }
 

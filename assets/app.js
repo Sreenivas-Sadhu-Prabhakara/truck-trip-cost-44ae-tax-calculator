@@ -161,7 +161,7 @@
     var errors = fv.errors.concat(tv.errors);
     showErrors($("fleet-errors"), errors);
     fb.textContent = ""; tb.textContent = "";
-    if (errors.length) { blank(["presumptive", "presumptive-sub"]); verdict($("eligibility")); return; }
+    if (errors.length) { $("surcharge").hidden = true; blank(["presumptive", "presumptive-sub"]); verdict($("eligibility")); return; }
 
     var p = fv.input, f = T.computeFleet(p), t = tv.input;
     f.rows.forEach(function (r) {
@@ -179,15 +179,16 @@
 
     var x = T.computeTax(f.businessIncome, t.otherIncome, t);
     row(tb, "Total income", F(x.income), "", t.otherIncome > 0n ? "presumptive income + " + F(t.otherIncome) + " other, to nearest ₹10" : "rounded to nearest ₹10");
-    row(tb, flat ? "Tax at " + T.formatPct(t.flatRate) : "Tax on slabs", F(x.beforeRebate));
+    row(tb, flat ? "Tax at " + T.formatPct(t.flatRate) : "Tax on slabs", F(x.beforeRebate), "", S.method === "huf" ? "no rebate for an HUF" : "");
     if (x.rebate > 0n) row(tb, "Rebate", "-" + F(x.rebate), "", "income up to " + F(t.rebateLimit));
     if (x.relief > 0n) row(tb, "Marginal relief", "-" + F(x.relief), "", "tax capped at income above " + F(t.rebateLimit));
     row(tb, "Cess " + T.formatPct(t.cess), F(x.cess));
-    row(tb, "Estimated tax for the year", F(x.total), "total", "to nearest ₹10");
+    row(tb, "Estimated tax for the year", F(x.total), "total", x.surchargeDue ? "before surcharge, to nearest ₹10" : "to nearest ₹10");
     if (t.otherIncome > 0n) row(tb, "…of which on the presumptive income", F(x.on44AE), "", "pro rata to income");
 
+    $("surcharge").hidden = !x.surchargeDue;
     $("presumptive").textContent = F(f.businessIncome);
-    $("presumptive-sub").textContent = f.rows.length + " vehicle" + (f.rows.length === 1 ? "" : "s") + " · estimated tax " + F(x.total);
+    $("presumptive-sub").textContent = !f.eligible ? "The scheme is not available, so do not use this income or the tax below." : f.rows.length + " vehicle" + (f.rows.length === 1 ? "" : "s") + " · estimated tax " + F(x.total) + (x.surchargeDue ? " plus surcharge" : "");
   }
 
   function update() { updateTrip(); updateFleet(); save(); }

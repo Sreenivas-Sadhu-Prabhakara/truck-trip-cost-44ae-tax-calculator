@@ -158,6 +158,7 @@
               <label for="method">Taxed as</label>
               <select id="method">
                 <option value="slab">Individual — slab rates</option>
+                <option value="huf">HUF — slab rates, no rebate</option>
                 <option value="flat">Firm / flat rate</option>
               </select>
             </div>
@@ -188,7 +189,8 @@
           <div class="verdict" id="eligibility" hidden></div>
           <table class="breakdown" id="fleet-breakdown"><caption class="sr">Presumptive income per vehicle</caption><tbody></tbody></table>
           <table class="breakdown" id="tax-breakdown"><caption class="sr">Tax estimate</caption><tbody></tbody></table>
-          <p class="fine">Surcharge (on very high incomes) is not included. Estimate only — confirm with your tax adviser before filing.</p>
+          <div class="verdict bad" id="surcharge" hidden>A surcharge is due on this income and is not in the estimate. The real tax is higher.</div>
+          <p class="fine">Surcharge is not included. It starts above ₹50 lakh of total income for an individual or HUF, and above ₹1 crore for a firm. Estimate only — confirm with your tax adviser before filing.</p>
         </section>
       </div>
 
@@ -205,20 +207,20 @@
         </ol>
         <h3>Presumptive income for goods carriages</h3>
         <p>Section 58(2) (Table Sl. 2) of the Income-tax Act, 2025 applies from tax year 2026-27, which began on 1 April 2026. For FY 2025-26 and earlier the same rule is Section 44AE of the Income-tax Act, 1961, so quote that section for those years. It lets a person who owns <strong>not more than ten goods carriages at any time</strong> in the year declare a fixed income per vehicle instead of keeping detailed accounts of that business. For a <strong>heavy goods vehicle</strong> (gross vehicle weight above 12,000 kg) the income is ₹1,000 per ton of gross vehicle weight for every month or part of a month the vehicle is owned; for any other goods vehicle it is ₹7,500 per month or part month. You may declare a higher income, but not a lower one under this section. The figures are the same under both Acts and have not changed since the Finance Act, 2018 — the rates are editable on this page in case they change.</p>
-        <p>The tax estimate adds your other income, applies either slab rates (pre-filled with the new-regime slabs and the rebate for FY 2025-26 and tax year 2026-27, with relief so tax never exceeds the income above the rebate limit) or a flat rate, adds cess, and rounds income and tax to the nearest ₹10.</p>
+        <p>The tax estimate adds your other income, applies either slab rates (pre-filled with the new-regime slabs and the rebate for FY 2025-26 and tax year 2026-27, with relief so tax never exceeds the income above the rebate limit; an HUF gets no rebate) or a flat rate, adds cess, and rounds income and tax to the nearest ₹10.</p>
 
         <details class="assumptions">
           <summary>Assumptions &amp; rules</summary>
           <p>Every cost is your own number — nothing is built in except the presumptive-income and tax defaults, which you can change. The example on the page is only an example.</p>
           <p>Gross vehicle weight is taken pro rata to the kg (16,200 kg = 16.2 tons). Whether a part ton should be rounded is not settled by this tool — check current rules with your adviser.</p>
           <p>The pre-filled slabs and rebate are for FY 2025-26 and tax year 2026-27. For FY 2024-25 or earlier they were different: change them before you use the tax figure.</p>
-          <p>Presumptive income under this scheme is deemed to be after all business expenses, including depreciation; partners' salary and interest may still be deductible for a firm. Individuals, HUFs and firms (other than LLPs) using this scheme usually file ITR-4 (Sugam) if eligible — check current rules.</p>
+          <p>Presumptive income under this scheme is deemed to be after all business expenses, including depreciation; partners' salary and interest may still be deductible for a firm. For FY 2025-26, resident individuals, HUFs and firms (other than LLPs) using this scheme can file ITR-4 (Sugam) if total income is not above ₹50 lakh and the other conditions are met. The return form for tax year 2026-27 was not confirmed when this was checked on 22 December 2026.</p>
           <p>All arithmetic is exact: money in paise, distance in metres, percentages in hundredths of a percent. Each line is rounded to the nearest paisa; breakeven and quote prices are rounded <em>up</em> so they never fall below cost.</p>
           <p>Your numbers are saved only in this browser (local storage) so they are there next time. Nothing is sent anywhere.</p>
         </details>
 
         <h3>GST on freight — the GTA reverse-charge note</h3>
-        <p>If you issue a <strong>consignment note</strong> (bilty / LR) you are a <strong>goods transport agency (GTA)</strong> under GST. For GTA services the recipient often pays GST under <strong>reverse charge</strong> when it is a factory, a registered business, a company, a firm or another specified person — then your invoice carries no GST and the 5% is paid by the recipient. A GTA can instead opt to charge GST itself under forward charge. Hiring a truck to carry goods <em>without</em> issuing a consignment note, or giving a truck on hire to a GTA, is generally exempt. Rates and options are set by GST notifications that change — check current rules. Under reverse charge GST does not touch your trip profit, which is why this calculator works on freight before GST.</p>
+        <p>If you issue a <strong>consignment note</strong> (bilty / LR) you are a <strong>goods transport agency (GTA)</strong> under GST. For GTA services the recipient often pays GST under <strong>reverse charge</strong> when it is a factory, a registered business, a company, a firm or another specified person — then your invoice carries no GST and the 5% is paid by the recipient. A GTA can instead opt to charge GST itself under forward charge: 5% without input credit, or 18% with it (the 12% rate ended on 22 September 2025). Hiring a truck to carry goods <em>without</em> issuing a consignment note, or giving a truck on hire to a GTA, is generally exempt. Rates and options are set by GST notifications that change — check current rules. Under reverse charge GST does not touch your trip profit, which is why this calculator works on freight before GST.</p>
 
         <div class="note">A costing and planning aid, not tax advice. Confirm your presumptive-tax position and your GST registration with a chartered accountant before filing.</div>
       </section>

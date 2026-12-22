@@ -237,6 +237,20 @@ test("flat rate (for a firm)", () => {
   assert.equal(r.total, rs(157060));
 });
 
+test("an HUF pays slab tax with no rebate", () => {
+  const r = T.computeTax(rs(1200000), 0n, tax({ method: "huf" }));
+  assert.equal(r.rebate + r.relief, 0n);
+  assert.equal(r.total, rs(62400));
+  assert.equal(T.computeTax(rs(1250000), 0n, tax({ method: "huf" })).total, rs(70200)); // no marginal relief either
+  assert.equal(T.computeTax(rs(1200000), 0n, tax()).total, 0n, "an individual on the same income has the rebate");
+});
+
+test("the result says when a surcharge is due and left out", () => {
+  const due = (n, method) => T.computeTax(rs(n), 0n, tax({ method })).surchargeDue;
+  assert.deepEqual([due(5000000, "slab"), due(5000010, "slab"), due(5000010, "huf")], [false, true, true]);
+  assert.deepEqual([due(10000000, "flat"), due(10000010, "flat")], [false, true]);
+});
+
 test("tax validation reports a broken slab table", () => {
   const v = T.validateTax({ method: "slab", slabs: "nonsense", flatRate: "30", rebateLimit: "", rebateMax: "", cess: "4", otherIncome: "" });
   assert.match(v.errors.join(), /Slab line 1/);

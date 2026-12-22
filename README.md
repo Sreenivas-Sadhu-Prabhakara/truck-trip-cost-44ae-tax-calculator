@@ -53,9 +53,11 @@ Checked on 22 December 2026.
 | **Section 58(2) Table Sl. 2**, Income-tax Act, 2025, from tax year 2026-27 (1 April 2026); **Section 44AE**, Income-tax Act, 1961, up to FY 2025-26. Same amounts, unchanged since the Finance Act, 2018 | Heavy goods vehicle (GVW above 12,000 kg): ₹1,000 per ton of GVW per month or part month; other goods vehicle: ₹7,500 per month or part month | Yes, rates, 12,000 kg threshold and vehicle limit ("check current rules") | [s.58](https://www.aubsp.com/income-tax-act-2025-section-58) |
 | Eligibility, same section: **not more than ten goods carriages at any time** in the year | Flags the scheme as unavailable above the limit; optional "most owned at one time" for fleets that bought and sold | Yes | [s.58](https://www.aubsp.com/income-tax-act-2025-section-58) |
 | Same section: a **higher income** may be declared | Uses the higher of presumptive and declared income | n/a | [s.58](https://www.aubsp.com/income-tax-act-2025-section-58) |
-| New tax regime slabs, **rebate under section 156 (old section 87A)** with marginal relief, 4% health & education cess (figures for FY 2025-26 and tax year 2026-27) | Slab tax, rebate up to the limit, relief so tax never exceeds income above the limit, cess | Yes, slab table, rebate limit and amount, cess ("check current rules") | [PwC, from 1 April 2025](https://taxsummaries.pwc.com/india/individual/taxes-on-personal-income), [s.156](https://www.aubsp.com/income-tax-act-2025-section-156) |
+| New tax regime slabs, **rebate under section 156 (old section 87A)** with marginal relief, 4% health & education cess (figures for FY 2025-26 and tax year 2026-27) | Slab tax, rebate up to the limit, relief so tax never exceeds income above the limit, cess. Resident individuals only: an HUF pays slab tax with no rebate | Yes, slab table, rebate limit and amount, cess ("check current rules") | [PwC, from 1 April 2025](https://taxsummaries.pwc.com/india/individual/taxes-on-personal-income), [s.156](https://www.aubsp.com/income-tax-act-2025-section-156) |
 | Rounding of total income and tax to the nearest ₹10 (section 516, old sections 288A / 288B) | Applied to income and final tax | No | [s.516](https://www.aubsp.com/income-tax-act-2025-section-516) |
-| GST on goods transport agency (GTA) services, **reverse charge** | Explanatory note only, no GST computed | n/a | not re-checked in this update |
+| Surcharge: above ₹50 lakh of income for an individual or HUF, above ₹1 crore for a firm | Not computed. The result says when it is due | No | [individual](https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1), [firm](https://www.incometax.gov.in/iec/foportal/help/partnership-firm-llp) |
+| ITR-4 (Sugam) for FY 2025-26, income up to ₹50 lakh | Named only. The form for tax year 2026-27 was not confirmed | n/a | [Income Tax Department](https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/itr-4) |
+| GST on goods transport agency (GTA) services: 5% under **reverse charge**, or the GTA opts to charge 5% without input credit or 18% with it (from 22 September 2025) | Explanatory note only, no GST computed | n/a | [GST Council FAQ](https://gstcouncil.gov.in/sites/default/files/2025-09/faq.pdf), [the GTA's own choices](https://www.aaptaxlaw.com/gst-online/gst-on-goods-transport-agency-gta-5-or-18-percent-rcm.html) |
 
 ## Install and run
 
@@ -85,7 +87,7 @@ The core logic is in `assets/truck.js` (pure functions, exported for Node), the 
   Section 44AE for years before it.
 - **Part tons.** GVW is taken pro rata to the kg (16,200 kg = 16.2 t). The tool does not decide
   whether a part ton should be rounded. Check with your adviser.
-- **Not modelled:** surcharge on high incomes, the old tax regime's deductions, HUF/firm-specific
+- **Not modelled:** surcharge (the result says when one is due), the old tax regime's deductions, firm-specific
   rules (for example partners' salary and interest under the presumptive scheme), advance tax, GST
   computation, depreciation/WDV schedules, and multi-trip or monthly fleet P&L.
 - **Fixed-cost allocation** is by km (monthly fixed ÷ monthly km). If the truck runs less than you

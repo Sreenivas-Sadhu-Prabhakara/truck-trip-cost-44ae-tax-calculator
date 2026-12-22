@@ -47,3 +47,6 @@ details.meta summary { cursor:pointer; font-weight:600; color:var(--ink-2); marg
   .cols.calc { display:block; }
   .sticky { position:static; }
 }
+
+/* On a phone the weight column needs room for five digits. */
+@media (max-width:480px) { #fleet td:first-child { width:32%; } #fleet input { padding:8px 5px; font-size:.82rem; } }
