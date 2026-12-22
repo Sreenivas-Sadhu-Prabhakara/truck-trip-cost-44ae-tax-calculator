@@ -1,4 +1,4 @@
-/* Truck trip cost & 44AE calculator — DOM wiring. All arithmetic lives in truck.js. No network. */
+/* Truck trip cost & goods-carriage presumptive tax calculator — DOM wiring. All arithmetic lives in truck.js. No network. */
 (function () {
   "use strict";
   var T = window.Truck;
@@ -10,7 +10,7 @@
   var FLEET = ["peakOwned", "declared", "heavyRatePerTon", "otherRatePerMonth", "heavyKg", "maxVehicles",
     "method", "otherIncome", "flatRate", "cess", "slabs", "rebateLimit", "rebateMax"];
 
-  // Example truck and fleet only — every number is editable. Tax figures: FY 2025-26 new regime, check current rules.
+  // Example truck and fleet only — every number is editable. Tax figures: new regime, FY 2025-26 and tax year 2026-27.
   function defaults() {
     return Object.assign({
       loadedKm: "800", emptyKm: "200", tripDays: "3", tolls: "6000", bata: "500", loading: "1500", otherTrip: "1000",
@@ -152,7 +152,7 @@
     if (last) last.focus();
   });
 
-  // ---------- 44AE + tax ----------
+  // ---------- presumptive income + tax ----------
   function updateFleet() {
     var fv = T.validateFleet(S), tv = T.validateTax(S);
     var fb = document.querySelector("#fleet-breakdown tbody"), tb = document.querySelector("#tax-breakdown tbody");
@@ -174,17 +174,17 @@
     if (f.declaredHigher) row(fb, "Income you declare (higher)", F(f.businessIncome), "total");
 
     verdict($("eligibility"), f.eligible ? "ok" : "bad", f.eligible
-      ? "At most " + f.peak + " goods carriage" + (f.peak === 1n ? "" : "s") + " at a time — within the limit of " + p.maxVehicles + ", so Section 44AE can be used."
-      : f.peak + " goods carriages at one time is more than " + p.maxVehicles + " — Section 44AE is not available; profit must come from your books of account.");
+      ? "At most " + f.peak + " goods carriage" + (f.peak === 1n ? "" : "s") + " at a time — within the limit of " + p.maxVehicles + ", so " + T.SCHEME + " can be used."
+      : f.peak + " goods carriages at one time is more than " + p.maxVehicles + " — " + T.SCHEME + " is not available; profit must come from your books of account.");
 
     var x = T.computeTax(f.businessIncome, t.otherIncome, t);
-    row(tb, "Total income", F(x.income), "", t.otherIncome > 0n ? "44AE income + " + F(t.otherIncome) + " other, to nearest ₹10" : "rounded to nearest ₹10");
+    row(tb, "Total income", F(x.income), "", t.otherIncome > 0n ? "presumptive income + " + F(t.otherIncome) + " other, to nearest ₹10" : "rounded to nearest ₹10");
     row(tb, flat ? "Tax at " + T.formatPct(t.flatRate) : "Tax on slabs", F(x.beforeRebate));
     if (x.rebate > 0n) row(tb, "Rebate", "-" + F(x.rebate), "", "income up to " + F(t.rebateLimit));
     if (x.relief > 0n) row(tb, "Marginal relief", "-" + F(x.relief), "", "tax capped at income above " + F(t.rebateLimit));
     row(tb, "Cess " + T.formatPct(t.cess), F(x.cess));
     row(tb, "Estimated tax for the year", F(x.total), "total", "to nearest ₹10");
-    if (t.otherIncome > 0n) row(tb, "…of which on the 44AE income", F(x.on44AE), "", "pro rata to income");
+    if (t.otherIncome > 0n) row(tb, "…of which on the presumptive income", F(x.on44AE), "", "pro rata to income");
 
     $("presumptive").textContent = F(f.businessIncome);
     $("presumptive-sub").textContent = f.rows.length + " vehicle" + (f.rows.length === 1 ? "" : "s") + " · estimated tax " + F(x.total);

@@ -1,4 +1,4 @@
-/* Truck trip cost & Section 44AE calculator — pure logic, no DOM, no network.
+/* Truck trip cost & goods-carriage presumptive tax calculator — pure logic, no DOM, no network.
    Money is BigInt paise. Distances are BigInt metres. Weights are BigInt kg.
    Percentages are BigInt basis points (100n = 1.00%). Mileage is BigInt
    hundredths of a km per litre. Works as a browser global (window.Truck) and
@@ -140,8 +140,11 @@
     return r;
   }
 
-  // ---------- Section 44AE presumptive income ----------
-  // Defaults are the Income-tax Act, 1961 s.44AE figures after the Finance Act, 2018; every one is editable.
+  // ---------- presumptive income for goods carriages ----------
+  // What the scheme is called: s.58(2) Table Sl. 2 of the Income-tax Act, 2025 from tax year 2026-27 (1 April 2026),
+  // s.44AE of the 1961 Act for years to FY 2025-26. Source: aubsp.com/income-tax-act-2025-section-58, read 22 Dec 2026.
+  // The amounts are the same under both (since the Finance Act, 2018); every one is editable.
+  var SCHEME = "Section 58(2) Table Sl. 2 (Section 44AE up to FY 2025-26)";
   var RULES_44AE = { maxVehicles: "10", heavyKg: "12000", heavyRatePerTon: "1000", otherRatePerMonth: "7500" };
 
   function validateFleet(raw) {
@@ -192,6 +195,7 @@
   }
 
   // ---------- income tax estimate ----------
+  // New-regime slabs for FY 2025-26 and tax year 2026-27: taxsummaries.pwc.com/india/individual/taxes-on-personal-income.
   // Slab text: one band per line, "upper limit : rate %", last line "above : rate %". Limits in rupees.
   var NEW_REGIME_SLABS = "400000 : 0\n800000 : 5\n1200000 : 10\n1600000 : 15\n2000000 : 20\n2400000 : 25\nabove : 30";
 
@@ -246,7 +250,7 @@
     r.tax = r.beforeRebate - r.rebate - r.relief;
     r.cess = divRound(r.tax * t.cess, BP);
     r.total = roundTo10(r.tax + r.cess);
-    // Share of the total tax that falls on the 44AE income, pro rata to income.
+    // Share of the total tax that falls on the presumptive income, pro rata to income.
     r.on44AE = income > 0n ? divRound(r.total * min(businessIncome, income), income) : 0n;
     return r;
   }
@@ -276,7 +280,7 @@
     BP: BP, parseScaled: parseScaled, parseMoney: parseMoney, parseKm: parseKm, parsePct: parsePct, parseCount: parseCount,
     divRound: divRound, divCeil: divCeil, formatINR: formatINR, formatScaled: formatScaled, formatKm: formatKm, formatPct: formatPct,
     validateTrip: validateTrip, computeTrip: computeTrip,
-    RULES_44AE: RULES_44AE, validateFleet: validateFleet, vehicleIncome: vehicleIncome, computeFleet: computeFleet,
+    SCHEME: SCHEME, RULES_44AE: RULES_44AE, validateFleet: validateFleet, vehicleIncome: vehicleIncome, computeFleet: computeFleet,
     NEW_REGIME_SLABS: NEW_REGIME_SLABS, parseSlabs: parseSlabs, slabTax: slabTax, roundTo10: roundTo10,
     validateTax: validateTax, computeTax: computeTax
   };

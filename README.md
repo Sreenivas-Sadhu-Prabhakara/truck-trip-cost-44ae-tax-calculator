@@ -1,9 +1,10 @@
-# Truck trip cost & Section 44AE tax calculator
+# Truck trip cost & presumptive tax calculator (Section 58(2), old Section 44AE)
 
 A free, zero-login browser calculator for truck owners. Enter the truck's specs and costs (EMI,
 mileage, diesel price, tyres, maintenance, tolls, driver salary and bata) to get the **true cost per
 km**, the **breakeven freight** for a trip and the **profit or loss** on the freight you were offered.
-On the same page it estimates **Section 44AE presumptive income** and income tax for the whole fleet.
+On the same page it estimates **presumptive income** for goods carriages (Section 58(2) of the Income-tax
+Act, 2025; Section 44AE of the 1961 Act up to FY 2025-26) and income tax for the whole fleet.
 
 Part of **[Open MSME](https://sreenivas-sadhu-prabhakara.github.io/openmsme/)**, a family of free,
 open-source tools for micro and small businesses in India and the Philippines.
@@ -30,7 +31,7 @@ loading, ₹1,000 other, fixed costs of ₹87,000 a month over 8,000 km. Trip co
 Breakeven freight after 2% commission is ₹50,127.56 (₹2,005.11/ton for 25 t). Freight of ₹55,000
 leaves ₹4,775 (8.68%).
 
-**Section 44AE for the fleet**
+**Presumptive income for the fleet**
 
 List each goods carriage with its gross vehicle weight (from the RC) and months owned. The tool
 applies the per-vehicle presumptive income, checks the ten-vehicle limit, lets you declare a higher
@@ -45,14 +46,16 @@ real per-km cost and their presumptive tax position.
 
 ## Named rules it implements
 
-| Rule | What the tool does | Editable? |
-|------|--------------------|-----------|
-| Income-tax Act, 1961, **Section 44AE** (rates as amended by the Finance Act, 2018) | Heavy goods vehicle (GVW above 12,000 kg): ₹1,000 per ton of GVW per month or part month; other goods vehicle: ₹7,500 per month or part month | Yes, rates, 12,000 kg threshold and vehicle limit ("check current rules") |
-| Section 44AE eligibility: **not more than ten goods carriages at any time** in the year | Flags the scheme as unavailable above the limit; optional "most owned at one time" for fleets that bought and sold | Yes |
-| Section 44AE: a **higher income** may be declared | Uses the higher of presumptive and declared income | n/a |
-| New tax regime slabs, **rebate under section 87A** with marginal relief, 4% health & education cess (FY 2025-26 figures) | Slab tax, rebate up to the limit, relief so tax never exceeds income above the limit, cess | Yes, slab table, rebate limit and amount, cess ("check current rules") |
-| Rounding of total income and tax to the nearest ₹10 (sections 288A / 288B) | Applied to income and final tax | No |
-| GST on goods transport agency (GTA) services, **reverse charge** | Explanatory note only, no GST computed | n/a |
+Checked on 22 December 2026.
+
+| Rule | What the tool does | Editable? | Source |
+|------|--------------------|-----------|--------|
+| **Section 58(2) Table Sl. 2**, Income-tax Act, 2025, from tax year 2026-27 (1 April 2026); **Section 44AE**, Income-tax Act, 1961, up to FY 2025-26. Same amounts, unchanged since the Finance Act, 2018 | Heavy goods vehicle (GVW above 12,000 kg): ₹1,000 per ton of GVW per month or part month; other goods vehicle: ₹7,500 per month or part month | Yes, rates, 12,000 kg threshold and vehicle limit ("check current rules") | [s.58](https://www.aubsp.com/income-tax-act-2025-section-58) |
+| Eligibility, same section: **not more than ten goods carriages at any time** in the year | Flags the scheme as unavailable above the limit; optional "most owned at one time" for fleets that bought and sold | Yes | [s.58](https://www.aubsp.com/income-tax-act-2025-section-58) |
+| Same section: a **higher income** may be declared | Uses the higher of presumptive and declared income | n/a | [s.58](https://www.aubsp.com/income-tax-act-2025-section-58) |
+| New tax regime slabs, **rebate under section 156 (old section 87A)** with marginal relief, 4% health & education cess (figures for FY 2025-26 and tax year 2026-27) | Slab tax, rebate up to the limit, relief so tax never exceeds income above the limit, cess | Yes, slab table, rebate limit and amount, cess ("check current rules") | [PwC, from 1 April 2025](https://taxsummaries.pwc.com/india/individual/taxes-on-personal-income), [s.156](https://www.aubsp.com/income-tax-act-2025-section-156) |
+| Rounding of total income and tax to the nearest ₹10 (section 516, old sections 288A / 288B) | Applied to income and final tax | No | [s.516](https://www.aubsp.com/income-tax-act-2025-section-516) |
+| GST on goods transport agency (GTA) services, **reverse charge** | Explanatory note only, no GST computed | n/a | not re-checked in this update |
 
 ## Install and run
 
@@ -74,15 +77,16 @@ The core logic is in `assets/truck.js` (pure functions, exported for Node), the 
 
 ## Scope and accuracy
 
-- **An estimate, not tax advice.** Confirm your Section 44AE position, tax regime and GST
+- **An estimate, not tax advice.** Confirm your presumptive-tax position, tax regime and GST
   registration with a chartered accountant.
-- **New Income-tax Act.** The Income-tax Act, 2025 replaces the 1961 Act from 1 April 2026 and
-  renumbers its sections. This tool uses the 1961 section numbers and does not cite the new ones.
-  Check current rules for the year you are filing.
+- **Which year.** The presumptive amounts hold for every year since the Finance Act, 2018. The slabs and
+  rebate are for FY 2025-26 and tax year 2026-27; change them for FY 2024-25 or earlier. The tool does
+  not ask for the year, so it prints both section names: quote Section 58(2) from tax year 2026-27 and
+  Section 44AE for years before it.
 - **Part tons.** GVW is taken pro rata to the kg (16,200 kg = 16.2 t). The tool does not decide
   whether a part ton should be rounded. Check with your adviser.
 - **Not modelled:** surcharge on high incomes, the old tax regime's deductions, HUF/firm-specific
-  rules (for example partners' salary and interest under the 44AE proviso), advance tax, GST
+  rules (for example partners' salary and interest under the presumptive scheme), advance tax, GST
   computation, depreciation/WDV schedules, and multi-trip or monthly fleet P&L.
 - **Fixed-cost allocation** is by km (monthly fixed ÷ monthly km). If the truck runs less than you
   enter, the real cost per km is higher.

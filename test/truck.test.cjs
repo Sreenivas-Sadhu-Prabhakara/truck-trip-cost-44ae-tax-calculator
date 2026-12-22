@@ -241,3 +241,11 @@ test("tax validation reports a broken slab table", () => {
   const v = T.validateTax({ method: "slab", slabs: "nonsense", flatRate: "30", rebateLimit: "", rebateMax: "", cess: "4", otherIncome: "" });
   assert.match(v.errors.join(), /Slab line 1/);
 });
+
+test("the scheme carries the 2025-Act name, with the 1961-Act name for older years", () => {
+  assert.equal(T.SCHEME, "Section 58(2) Table Sl. 2 (Section 44AE up to FY 2025-26)");
+  const fs = require("node:fs"), path = require("node:path");
+  const read = (f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
+  assert.match(read("index.html"), /Section 58\(2\) \(Table Sl\. 2\) of the Income-tax Act, 2025 applies from tax year 2026-27/);
+  assert.match(read("assets/app.js"), /"omsme-truck-trip-44ae-v1"/, "the storage key must not change: saved fleets live under it");
+});
